@@ -5,8 +5,8 @@
 ## 功能
 
 - 自动抓取过去24小时的科技资讯
-- 支持多个RSS源：36氪、虎嗅、爱范儿、TechCrunch
-- 每天早上7点自动运行
+- 支持多个RSS源：36氪、IT之家、爱范儿、TechCrunch、少数派
+- 每天早上9点自动运行
 - 通过Server酱推送到微信
 
 ## 部署步骤
@@ -87,14 +87,14 @@ news/
 
 ## 定时任务
 
-工作流每天 **北京时间早上7点** 自动运行。
+工作流每天 **北京时间早上9点** 自动运行。
 
 如需调整时间，修改 `.github/workflows/daily_tech_news.yml` 中的 cron 表达式：
 
 ```yaml
 schedule:
-  # 每天7点运行 (UTC 23:00 = 北京时间 7:00)
-  - cron: '0 23 * * *'
+  # 每天9点运行 (UTC 01:00 = 北京时间 9:00)
+  - cron: '0 1 * * *'
 ```
 
 常见时间对照表：
@@ -110,7 +110,22 @@ schedule:
 
 ## 本地运行（可选）
 
-如果你想在本地测试脚本：
+Windows 本机部署：
+
+```powershell
+# 安装依赖并创建每天 09:00 的计划任务
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+
+# 安全输入 SendKey，并立即执行一次抓取和微信推送测试
+.\configure-send-key.cmd
+
+# 仅测试 RSS 抓取，不发送微信
+.\run_daily.ps1 -DryRun
+```
+
+运行日志保存在 `logs` 目录。计划任务只会在当前 Windows 用户登录后运行。
+
+如果你想手动运行脚本：
 
 ```bash
 # 1. 克隆仓库
@@ -138,10 +153,11 @@ python fetch_news.py
 
 ## RSS 源
 
-- 36氪: <https://www.36kr.com/feed/>
-- 虎嗅网: <https://www.huxiu.com/rss.xml>
+- 36氪: <https://www.36kr.com/feed>
+- IT之家: <https://www.ithome.com/rss/>
 - 爱范儿: <https://www.ifanr.com/feed/>
 - TechCrunch: <https://techcrunch.com/feed/>
+- 少数派: <https://sspai.com/feed>
 
 如需添加更多RSS源，修改 `fetch_news.py` 中的 `RSS_SOURCES` 列表。
 
