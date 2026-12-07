@@ -6,7 +6,7 @@
 
 - 自动抓取过去24小时的科技资讯
 - 支持多个RSS源：36氪、IT之家、爱范儿、TechCrunch、少数派
-- 每天早上9点自动运行
+- GitHub Actions 每天北京时间 09:07 自动运行
 - 通过Server酱推送到微信
 
 ## 部署步骤
@@ -21,7 +21,7 @@
 
 ### 第二步：配置 GitHub Secrets
 
-1. 打开仓库页面：https://github.com/wudengyao/news
+1. 打开仓库页面：https://github.com/kamaelzpc/news
 2. 点击 **Settings**（设置）
 3. 在左侧找到 **Secrets and variables** → **Actions**
 4. 点击 **New repository secret**
@@ -45,7 +45,7 @@
 ### 第三步：手动测试
 
 1. 进入仓库的 **Actions** 页面：
-   https://github.com/wudengyao/news/actions
+   https://github.com/kamaelzpc/news/actions
 
 2. 在左侧找到 **"每日科技资讯推送"**
 
@@ -87,14 +87,14 @@ news/
 
 ## 定时任务
 
-工作流每天 **北京时间早上9点** 自动运行。
+GitHub Actions 工作流每天 **北京时间 09:07** 自动运行。
 
 如需调整时间，修改 `.github/workflows/daily_tech_news.yml` 中的 cron 表达式：
 
 ```yaml
 schedule:
-  # 每天9点运行 (UTC 01:00 = 北京时间 9:00)
-  - cron: '0 1 * * *'
+  # 每天9点07分运行 (UTC 01:07 = 北京时间 9:07)
+  - cron: '7 1 * * *'
 ```
 
 常见时间对照表：
@@ -129,7 +129,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/wudengyao/news.git
+git clone https://github.com/kamaelzpc/news.git
 cd news
 
 # 2. 安装依赖
