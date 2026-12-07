@@ -113,7 +113,7 @@ schedule:
 Windows 本机部署：
 
 ```powershell
-# 安装依赖并创建每天 09:00 的计划任务
+# 安装依赖并创建 Windows 本地计划任务（默认每天 09:00；与 GitHub Actions 的 09:07 调度独立）
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 # 安全输入 SendKey，并立即执行一次抓取和微信推送测试
